@@ -20,8 +20,16 @@ jobs:
       - run: python mpc/CloneCollection/generate_assets.py
       - run: g++ -std=c++17 -O2 -Isrc tests/DspTests.cpp -o /tmp/clone-dsp-tests && /tmp/clone-dsp-tests
       - run: python mpc-sdk/tools/build.py "$GITHUB_WORKSPACE/mpc/CloneCollection"
+      - run: python mpc/CloneCollection/custom_skin.py mpc-sdk
+      - run: python mpc-sdk/tools/validate.py "mpc/CloneCollection/build/Jerzy Audio - VST - Jerzy Clone Collection" --params mpc/CloneCollection/build/params.json
+      - run: |
+          mkdir -p dist
+          cd mpc/CloneCollection/build
+          zip -r "$GITHUB_WORKSPACE/dist/Jerzy-Clone-Collection-MPC.zip" "Jerzy Audio - VST - Jerzy Clone Collection"
+          cd "$GITHUB_WORKSPACE/dist"
+          sha256sum Jerzy-Clone-Collection-MPC.zip > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: Jerzy-Clone-Collection-MPC
-          path: mpc/CloneCollection/build/Jerzy Audio - VST - Jerzy Clone Collection/
+          path: dist/
           if-no-files-found: error

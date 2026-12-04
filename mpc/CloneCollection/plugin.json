@@ -10,5 +10,34 @@
   "category": "Effect",
   "file32": "VST/jerzy-clone-collection-arm32.so",
   "file64": "VST/jerzy-clone-collection-arm64.so",
-  "description": "Original Jerzy Clone Collection DSP, 14 chorus/flanger profiles."
+  "description": "Original Jerzy Clone Collection DSP, 14 chorus/flanger profiles.",
+  "shortName": "Clone Coll",
+  "knobs": [
+    {
+      "parameter": 0,
+      "label": "Rate"
+    },
+    {
+      "parameter": 1,
+      "label": "Depth"
+    },
+    {
+      "parameter": 2,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 5,
+      "label": "Circuit"
+    },
+    {
+      "parameter": 3,
+      "label": "Color"
+    },
+    {
+      "parameter": 4,
+      "label": "Output"
+    }
+  ]
 }
