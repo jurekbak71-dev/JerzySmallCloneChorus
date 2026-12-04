@@ -41,6 +41,21 @@ jobs:
           run_case long --sr 44100 --block 128 --seconds 30 --seed 5
       - run: python mpc/CloneCollection/custom_skin.py mpc-sdk
       - run: python mpc-sdk/tools/validate.py "mpc/CloneCollection/build/Jerzy Audio - VST - Jerzy Clone Collection" --params mpc/CloneCollection/build/params.json
+      - name: Require deployable MPC skin before packaging
+        run: |
+          python - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          project=pathlib.Path("mpc/CloneCollection")
+          manifest=json.loads((project/"plugin.json").read_text())
+          folder=project/"build"/(manifest["manufacturer"]+" - VST - "+manifest["name"])
+          skins=folder/"Plugin Skins"
+          for name in ("TUI.json","Q-Links.json"):
+              assert (skins/name).is_file() and (skins/name).stat().st_size>0, str(skins/name)
+          assert ET.parse(folder/"version.xml").getroot().findtext("uiversion")=="0.1.0.0"
+          tui=json.loads((skins/"TUI.json").read_text())
+          assert tui["pageData"]["tabs"]
+          print("Required skin files and UI version verified:",folder)
+          PY
       - run: |
           mkdir -p dist
           cd mpc/CloneCollection/build
