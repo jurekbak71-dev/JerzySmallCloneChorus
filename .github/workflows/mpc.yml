@@ -1,0 +1,27 @@
+name: MPC Clone Collection
+on:
+  push:
+    branches: [mpc-gen2-port]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: inmusic-software/mpc-plugin-builder-sdk
+          ref: c2a720c87dd68cec2d95fe0382099f9b279c3707
+          path: mpc-sdk
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow
+      - run: python mpc/CloneCollection/generate_assets.py
+      - run: g++ -std=c++17 -O2 tests/DspTests.cpp -o /tmp/clone-dsp-tests && /tmp/clone-dsp-tests
+      - run: python mpc-sdk/tools/build.py "$GITHUB_WORKSPACE/mpc/CloneCollection"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jerzy-Clone-Collection-MPC
+          path: mpc/CloneCollection/build/Jerzy Audio - VST - Jerzy Clone Collection/
+          if-no-files-found: error

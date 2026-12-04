@@ -1,0 +1,14 @@
+{
+  "name": "Jerzy Clone Collection",
+  "manufacturer": "Jerzy Audio",
+  "version": "0.1.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "JClC",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/jerzy-clone-collection-arm32.so",
+  "file64": "VST/jerzy-clone-collection-arm64.so",
+  "description": "Original Jerzy Clone Collection DSP, 14 chorus/flanger profiles."
+}

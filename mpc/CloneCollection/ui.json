@@ -1,0 +1,67 @@
+{
+  "kit": "violet",
+  "knobImage": "clone-knob.png",
+  "knobFrames": 101,
+  "qlinkGroups": "rows",
+  "style": {
+    "background": "ff121417",
+    "accent": "ffac72e8",
+    "text": "fff3f0e5",
+    "muted": "ff9a9c97"
+  },
+  "pages": [
+    {
+      "name": "CLONE",
+      "background": "panel.png",
+      "controls": [
+        {
+          "param": "Circuit",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Tempo Sync",
+          "widget": "switch"
+        },
+        {
+          "param": "Filter Matrix",
+          "widget": "switch"
+        },
+        {
+          "param": "Bypass",
+          "widget": "switch"
+        },
+        {
+          "param": "Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "Depth / Range",
+          "widget": "knob"
+        },
+        {
+          "param": "Color / Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "Beat Division",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Chorus / Vibrato",
+          "widget": "knob"
+        },
+        {
+          "param": "Output",
+          "widget": "knob"
+        },
+        {
+          "param": "Stereo Width",
+          "widget": "knob"
+        },
+        "empty"
+      ]
+    }
+  ]
+}
