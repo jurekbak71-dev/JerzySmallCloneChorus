@@ -39,6 +39,15 @@ jobs:
           run_case transport --sr 44100 --block 128 --seconds 4 --playing --seed 77
           run_case desktop --sr 48000 --block 128 --seconds 2 --seed 4
           run_case long --sr 44100 --block 128 --seconds 30 --seed 5
+      - name: Save independent SDK skin comparison package
+        run: |
+          mkdir -p dist-reference
+          cd mpc/CloneCollection/build
+          zip -r "$GITHUB_WORKSPACE/dist-reference/Clone-SDK-reference.zip" "Jerzy Audio - VST - Jerzy Clone Collection"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Clone-SDK-reference
+          path: dist-reference/
       - run: python mpc/CloneCollection/custom_skin.py mpc-sdk
       - run: python mpc-sdk/tools/validate.py "mpc/CloneCollection/build/Jerzy Audio - VST - Jerzy Clone Collection" --params mpc/CloneCollection/build/params.json
       - name: Require deployable MPC skin before packaging

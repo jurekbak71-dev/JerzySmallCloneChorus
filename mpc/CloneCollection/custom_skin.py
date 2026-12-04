@@ -22,9 +22,9 @@ defs=get(get(pd,'componentDefinitions'),'localComponentDefinitions')
 def add(name,comp): defs.append(g.obj(('key',name),('value',comp)))
 style={'accent':'ffac72e8','muted':'fff3f0e5','text':'ffac72e8'}
 def label(name,kind,bounds,colour='fff3f0e5',height=19,text=None):
- return g.entry(name,'Label',g.label_data(kind,colour,height,'horizontallyCentred verticallyCentred',text),bounds,'No','Show','Always',remap=[('Data','Parameter 0')] if kind=='Text' else [])
+ return g.entry(name,'Label',g.label_data(kind,colour,height,'horizontallyCentred verticallyCentred',text),bounds,'No','Show','Always',remap=[])
 def image(name,path,bounds,condition=None):
- return g.entry(name,'Image',g.obj(('version',2),('imageType','Regular'),('colour','0'),('image',path)),bounds,'No','Hide' if condition else 'Show','Always',remap=[('Data','Parameter 0')],invalidating=[condition] if condition else None)
+ return g.entry(name,'Image',g.obj(('version',2),('imageType','Regular'),('colour','0'),('image',path)),bounds,'No','Hide' if condition else 'Show','Always',invalidating=[condition] if condition else None)
 def control(name,kind,bounds,param,condition=None):
  return g.entry(name,kind,g.obj(('version',1),('handleName','Data')),bounds,'Yes','Hide','Always',remap=[('Data','Parameter '+str(param))],invalidating=[condition] if condition else None)
 def knob(name,caption,accent,menu=False):
@@ -115,7 +115,7 @@ canvas.save(out/'full-panel.png')
 children.pop(0) # default panel is baked into the exact-sized tab background
 put(definition,'backgroundData',g.background_data('ff131517','full-panel.png'))
 # Keep the original panel uncluttered; group mapping is fixed, not conditional.
-put(tab,'qlinkBoundsData',[rect(60,75,640,44),rect(35,128,686,170),rect(35,300,686,170),rect(80,470,340,104)])
+put(tab,'qlinkBoundsData',[])
 (out/'TUI.json').write_text(g.dump_json(t)+'\n')
 # Original SDK mapping remains valid for all eleven controls.
 for name in g.referenced_images(t,set()):
