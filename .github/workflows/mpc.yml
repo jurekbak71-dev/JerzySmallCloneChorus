@@ -18,7 +18,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pillow
       - run: python mpc/CloneCollection/generate_assets.py
-      - run: g++ -std=c++17 -O2 tests/DspTests.cpp -o /tmp/clone-dsp-tests && /tmp/clone-dsp-tests
+      - run: g++ -std=c++17 -O2 -Isrc tests/DspTests.cpp -o /tmp/clone-dsp-tests && /tmp/clone-dsp-tests
       - run: python mpc-sdk/tools/build.py "$GITHUB_WORKSPACE/mpc/CloneCollection"
       - uses: actions/upload-artifact@v4
         with:
