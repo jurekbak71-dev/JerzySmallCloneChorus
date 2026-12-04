@@ -22,9 +22,9 @@ defs=get(get(pd,'componentDefinitions'),'localComponentDefinitions')
 def add(name,comp): defs.append(g.obj(('key',name),('value',comp)))
 style={'accent':'ffac72e8','muted':'fff3f0e5','text':'ffac72e8'}
 def label(name,kind,bounds,colour='fff3f0e5',height=19,text=None):
- return g.entry(name,'Label',g.label_data(kind,colour,height,'horizontallyCentred verticallyCentred',text),bounds,'No','Show','Always')
+ return g.entry(name,'Label',g.label_data(kind,colour,height,'horizontallyCentred verticallyCentred',text),bounds,'No','Show','Always',remap=[('Data','Parameter 0')] if kind=='Text' else [])
 def image(name,path,bounds,condition=None):
- return g.entry(name,'Image',g.obj(('version',2),('imageType','Regular'),('colour','0'),('image',path)),bounds,'No','Hide' if condition else 'Show','Always',invalidating=[condition] if condition else None)
+ return g.entry(name,'Image',g.obj(('version',2),('imageType','Regular'),('colour','0'),('image',path)),bounds,'No','Hide' if condition else 'Show','Always',remap=[('Data','Parameter 0')],invalidating=[condition] if condition else None)
 def control(name,kind,bounds,param,condition=None):
  return g.entry(name,kind,g.obj(('version',1),('handleName','Data')),bounds,'Yes','Hide','Always',remap=[('Data','Parameter '+str(param))],invalidating=[condition] if condition else None)
 def knob(name,caption,accent,menu=False):
@@ -57,6 +57,8 @@ for family,accent in [('clone',(172,114,232)),('mistress',(238,99,156))]:
  txt(d,(635,97),'v',17,accent)
  txt(d,(582,496),'CLONE COLLECTION',17,accent)
  txt(d,(582,520),'CHORUS / VIBRATO / FLANGER',9,(197,198,188))
+ txt(d,(175,573),'TOUCH / Q-LINK',10,(142,146,144))
+ txt(d,(580,573),'DOUBLE TAP: EDIT',10,(142,146,144))
  im.save(out/(family+'-panel.png'))
 def switch_asset(name,labeltext,active,accent=(172,114,232),size=(185,42)):
  im=Image.new('RGBA',size);d=ImageDraw.Draw(im)
@@ -107,7 +109,11 @@ for i in range(14):
  children.append(g.entry('Active LED '+str(i),'Image',g.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',('clone' if i<3 else 'mistress')+'-led.png'),('numFrames',2),('handleName','Parameter 8')),rect(369,471,22,22),'No','Hide','Always',invalidating=[f'IndexedEnabling/{i}/14/Parameter 5']))
 strip=Image.open(out/'clone-knob.png');strip.crop((0,0,124,124)).save(out/'inactive-color.png')
 put(definition,'componentsData',children)
-put(definition,'backgroundData',g.background_data('ff131517'))
+canvas=Image.new('RGB',(1280,628),(19,21,23))
+canvas.paste(Image.open(out/'clone-panel.png'),(X,0))
+canvas.save(out/'full-panel.png')
+children.pop(0) # default panel is baked into the exact-sized tab background
+put(definition,'backgroundData',g.background_data('ff131517','full-panel.png'))
 # Keep the original panel uncluttered; group mapping is fixed, not conditional.
 put(tab,'qlinkBoundsData',[rect(60,75,640,44),rect(35,128,686,170),rect(35,300,686,170),rect(80,470,340,104)])
 (out/'TUI.json').write_text(g.dump_json(t)+'\n')
@@ -115,3 +121,8 @@ put(tab,'qlinkBoundsData',[rect(60,75,640,44),rect(35,128,686,170),rect(35,300,6
 for name in g.referenced_images(t,set()):
  assert (out/name).is_file(),name
 print('Custom pedal layout generated; all referenced images exist.')
+# Preserve repeated version keys and confirm the exact-size background and strip.
+assert Image.open(out/'full-panel.png').size==(1280,628)
+assert Image.open(out/'clone-knob.png').size==(124,124*101)
+assert g.dump_json(load(out/'TUI.json'))==g.dump_json(t)
+print('Skin dimensions and ordered JSON round trip PASS.')
