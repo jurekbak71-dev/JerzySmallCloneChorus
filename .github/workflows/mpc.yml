@@ -20,6 +20,25 @@ jobs:
       - run: python mpc/CloneCollection/generate_assets.py
       - run: g++ -std=c++17 -O2 -Isrc tests/DspTests.cpp -o /tmp/clone-dsp-tests && /tmp/clone-dsp-tests
       - run: python mpc-sdk/tools/build.py "$GITHUB_WORKSPACE/mpc/CloneCollection"
+      - name: Extended native host simulation matrix
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          native=$(find mpc/CloneCollection/build/native -maxdepth 1 -name '*.so' -print -quit)
+          test -n "$native"
+          sim=mpc-sdk/.sdk-tools/host_sim
+          run_case() {
+            local name="$1"
+            shift
+            timeout 180 "$sim" "$native" test "$@" | tee "dist/host-$name.log"
+            grep -q '^Result: PASS' "dist/host-$name.log"
+          }
+          run_case normal --sr 44100 --block 128 --seconds 2 --seed 1234
+          run_case small --sr 44100 --block 32 --seconds 2 --seed 2
+          run_case large --sr 44100 --block 512 --seconds 2 --seed 3
+          run_case transport --sr 44100 --block 128 --seconds 4 --playing --seed 77
+          run_case desktop --sr 48000 --block 128 --seconds 2 --seed 4
+          run_case long --sr 44100 --block 128 --seconds 30 --seed 5
       - run: python mpc/CloneCollection/custom_skin.py mpc-sdk
       - run: python mpc-sdk/tools/validate.py "mpc/CloneCollection/build/Jerzy Audio - VST - Jerzy Clone Collection" --params mpc/CloneCollection/build/params.json
       - run: |
